@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animes - Portfolio Retro-Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallpaper Container -->
+    <div class="wallpaper-container">
+        <img src="assets/images/wallpapers/abstrato.jpg" alt="Wallpaper 1" class="wallpaper" id="wallpaper1">
+        <img src="assets/images/wallpapers/mapa.jpg" alt="Wallpaper 2" class="wallpaper" id="wallpaper2">
+        <img src="assets/images/wallpapers/ps2_bios.jpg" alt="Wallpaper 3" class="wallpaper" id="wallpaper3">
+        <div class="wallpaper-overlay"></div>
+    </div>
+
+    <!-- Desktop Container -->
+    <div class="desktop">
+        <!-- Header Widget -->
+        <div class="header-widget">
+            <div class="clock-widget">
+                <div class="time" id="clock">00:00</div>
+                <div class="date" id="date">01 jan 2000</div>
+            </div>
+            <div class="status-widget">
+                <div class="status-indicator online"></div>
+                <span>ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">INÍCIO</span>
+                </a>
+                <a href="about.html" class="nav-btn">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">SOBRE</span>
+                </a>
+                <a href="music.html" class="nav-btn">
+                    <span class="btn-icon">🎵</span>
+                    <span class="btn-text">MÚSICAS</span>
+                </a>
+                <a href="games.html" class="nav-btn">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">JOGOS</span>
+                </a>
+                <a href="animes.html" class="nav-btn active">
+                    <span class="btn-icon">📺</span>
+                    <span class="btn-text">ANIMES</span>
+                </a>
+                <a href="projects.html" class="nav-btn">
+                    <span class="btn-icon">💼</span>
+                    <span class="btn-text">PROJETOS</span>
+                </a>
+                <a href="contact.html" class="nav-btn">
+                    <span class="btn-icon">📧</span>
+                    <span class="btn-text">CONTATOS</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Animes Section -->
+            <section id="animes" class="content-section active">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="title-icon">📺</span>
+                            <span class="title-text">ANIMES FAVORITOS</span>
+                            <span class="title-accent"></span>
+                        </h2>
+                    </div>
+
+                    <!-- Favoritos Section -->
+                    <div class="anime-section">
+                        <h3 class="subsection-title">⭐ FAVORITOS</h3>
+                        <div class="anime-grid">
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/Paprika_pôster.jpg" alt="Paprika">
+                                    <div class="anime-rating">⭐ 9.0</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Paprika</h3>
+                                    <p class="anime-genre">Suspense • Psicológico</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/cowboybepop.jpg" alt="Cowboy Bebop">
+                                    <div class="anime-rating">⭐ 8.8</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Cowboy Bebop</h3>
+                                    <p class="anime-genre">Ficção Científica • Thriller</p>
+                                    <p class="anime-episodes">26 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/envangelion.jpg" alt="Neo Genesis Evangelion">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Neo Genesis Evangelion</h3>
+                                    <p class="anime-genre">Mecha • Psicológico</p>
+                                    <p class="anime-episodes">26 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/akira.jpg" alt="Akira">
+                                    <div class="anime-rating">⭐ 8.3</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Akira</h3>
+                                    <p class="anime-genre">Ficção Científica • Cyberpunk</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Já Assistidos Section -->
+                    <div class="anime-section">
+                        <h3 class="subsection-title">✅ JÁ ASSISTIDOS/ASSISTINDO</h3>
+                        <div class="anime-grid">
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/shinjeki.jpg" alt="Shingeki no Kyojin">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Shingeki no Kyojin</h3>
+                                    <p class="anime-genre">Ação • Drama</p>
+                                    <p class="anime-episodes">87 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/Livro-ilustrado-Oficial-One-Piece.jpg" alt="One Piece">
+                                    <div class="anime-rating">⭐ 8.6</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>One Piece</h3>
+                                    <p class="anime-genre">Ação • Aventura</p>
+                                    <p class="anime-episodes">1000+ episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/jujutsu.jpg" alt="Jujutsu Kaisen">
+                                    <div class="anime-rating">⭐ 8.2</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Jujutsu Kaisen</h3>
+                                    <p class="anime-genre">Ação • Sobrenatural</p>
+                                    <p class="anime-episodes">24 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/one-punch-man-.jpg" alt="One Punch Man">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>One Punch Man</h3>
+                                    <p class="anime-genre">Ação • Comédia</p>
+                                    <p class="anime-episodes">24 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/hellsparadise.jpg" alt="Hell Paradise">
+                                    <div class="anime-rating">⭐ 8.2</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Hell Paradise</h3>
+                                    <p class="anime-genre">Ação • Histórico</p>
+                                    <p class="anime-episodes">13 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/akmegakill.jfif" alt="Akame ga Kill">
+                                    <div class="anime-rating">⭐ 8.6</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Akame ga Kill</h3>
+                                    <p class="anime-genre">Ação • Dark Fantasy</p>
+                                    <p class="anime-episodes">24 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/cyberpunl.jpg" alt="Cyberpunk Mercenarios">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Cyberpunk Mercenarios</h3>
+                                    <p class="anime-genre">Ficção Científica • Ação</p>
+                                    <p class="anime-episodes">10 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/zom-100-02-capa.jpg" alt="Zom 100">
+                                    <div class="anime-rating">⭐ 8.2</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Zom 100</h3>
+                                    <p class="anime-genre">Comédia • Horror</p>
+                                    <p class="anime-episodes">12 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/blame.jpg" alt="Blame!">
+                                    <div class="anime-rating">⭐ 8.6</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Blame!</h3>
+                                    <p class="anime-genre">Ficção Científica • Cyberpunk</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/omenino e abesta.jfif" alt="O Menino e a Besta">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>O Menino e a Besta</h3>
+                                    <p class="anime-genre">Fantasia • Drama</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Reprodução Section -->
+                    <div class="anime-section">
+                        <h3 class="subsection-title">📋 LISTA DE REPRODUÇÃO</h3>
+                        <div class="anime-grid">
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/serial experiments laisn.jpg" alt="Serial Experiments Lain">
+                                    <div class="anime-rating">⭐ 8.8</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Serial Experiments Lain</h3>
+                                    <p class="anime-genre">Psicológico • Ficção Científica</p>
+                                    <p class="anime-episodes">13 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/jojos.jpg" alt="JoJo's Bizarre Adventure">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>JoJo's Bizarre Adventure</h3>
+                                    <p class="anime-genre">Ação • Aventura</p>
+                                    <p class="anime-episodes">190+ episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/vilandsaga.jpg" alt="Vinland Saga">
+                                    <div class="anime-rating">⭐ 8.3</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Vinland Saga</h3>
+                                    <p class="anime-genre">Histórico • Drama</p>
+                                    <p class="anime-episodes">48 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/bersek.jpg" alt="Berserk">
+                                    <div class="anime-rating">⭐ 8.5</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Berserk</h3>
+                                    <p class="anime-genre">Dark Fantasy • Ação</p>
+                                    <p class="anime-episodes">25 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/GTO.jpg" alt="GTO">
+                                    <div class="anime-rating">⭐ 8.2</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>GTO</h3>
+                                    <p class="anime-genre">Comédia • Escola</p>
+                                    <p class="anime-episodes">43 episódios</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/ghostinthesehll.jpg" alt="Ghost in the Shell">
+                                    <div class="anime-rating">⭐ 8.6</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Ghost in the Shell</h3>
+                                    <p class="anime-genre">Ficção Científica • Cyberpunk</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                            <div class="anime-card">
+                                <div class="anime-cover">
+                                    <img src="assets/images/perferctblue.jpg" alt="Perfect Blue">
+                                    <div class="anime-rating">⭐ 8.8</div>
+                                </div>
+                                <div class="anime-info">
+                                    <h3>Perfect Blue</h3>
+                                    <p class="anime-genre">Psicológico • Thriller</p>
+                                    <p class="anime-episodes">Filme</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

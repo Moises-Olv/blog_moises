@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Retro-Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallpaper Container -->
+    <div class="wallpaper-container">
+        <img src="assets/images/wallpapers/abstrato.jpg" alt="Wallpaper 1" class="wallpaper" id="wallpaper1">
+        <img src="assets/images/wallpapers/mapa.jpg" alt="Wallpaper 2" class="wallpaper" id="wallpaper2">
+        <img src="assets/images/wallpapers/ps2_bios.jpg" alt="Wallpaper 3" class="wallpaper" id="wallpaper3">
+        <div class="wallpaper-overlay"></div>
+    </div>
+
+    <!-- Desktop Container -->
+    <div class="desktop">
+        <!-- Header Widget -->
+        <div class="header-widget">
+            <div class="clock-widget">
+                <div class="time" id="clock">00:00</div>
+                <div class="date" id="date">01 jan 2000</div>
+            </div>
+            <div class="status-widget">
+                <div class="status-indicator online"></div>
+                <span>ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">INÍCIO</span>
+                </a>
+                <a href="about.html" class="nav-btn">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">SOBRE</span>
+                </a>
+                <a href="music.html" class="nav-btn">
+                    <span class="btn-icon">🎵</span>
+                    <span class="btn-text">MÚSICAS</span>
+                </a>
+                <a href="games.html" class="nav-btn">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">JOGOS</span>
+                </a>
+                <a href="animes.html" class="nav-btn">
+                    <span class="btn-icon">📺</span>
+                    <span class="btn-text">ANIMES</span>
+                </a>
+                <a href="projects.html" class="nav-btn active">
+                    <span class="btn-icon">💼</span>
+                    <span class="btn-text">PROJETOS</span>
+                </a>
+                <a href="contact.html" class="nav-btn">
+                    <span class="btn-icon">📧</span>
+                    <span class="btn-text">CONTATOS</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Projects Section -->
+            <section id="projects" class="content-section active">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="title-icon">💼</span>
+                            <span class="title-text">PROJETOS</span>
+                            <span class="title-accent"></span>
+                        </h2>
+                        <p class="section-subtitle">Meus projetos e trabalhos desenvolvidos</p>
+                    </div>
+
+                    <!-- Projects Grid -->
+                    <div class="projects-grid">
+                        <!-- Carrinho Robótico Project -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Carrinho Robótico Controlado por Bluetooth</h3>
+                                <span class="project-type academic">ACADÊMICO</span>
+                            </div>
+                            <div class="project-image">
+                                <img src="assets/images/PROJETO1.jpeg" alt="Carrinho Robótico">
+                            </div>
+                            <div class="project-description">
+                                <p>
+                                    Carrinho robótico controlado pelo celular via Bluetooth desenvolvido para 
+                                    as Práticas Integradoras 2024 no IFRO Campus Calama. Projeto que une 
+                                    eletrônica, programação e comunicação sem fio em um único sistema funcional.
+                                </p>
+                                <p>
+                                    O carrinho recebe comandos do celular através do módulo HC-05, que transmite 
+                                    as informações para o Arduino UNO. O Arduino processa esses comandos e aciona 
+                                    a Ponte H (L298N), que controla a direção e a velocidade dos motores.
+                                </p>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Arduino UNO</span>
+                                <span class="tech-tag">Bluetooth HC-05</span>
+                                <span class="tech-tag">Ponte H L298N</span>
+                                <span class="tech-tag">Motores DC</span>
+                                <span class="tech-tag">C/C++</span>
+                            </div>
+                            <div class="project-features">
+                                <h4>🔧 Componentes Utilizados:</h4>
+                                <ul>
+                                    <li>Arduino UNO como microcontrolador principal</li>
+                                    <li>Módulo Bluetooth HC-05 para comunicação sem fio</li>
+                                    <li>Ponte H L298N para controle dos motores</li>
+                                    <li>Motores DC para movimentação</li>
+                                    <li>Banco de pilhas AA como fonte de energia</li>
+                                    <li>Jumpers e fiação para conexões</li>
+                                </ul>
+                            </div>
+                            <div class="project-features">
+                                <h4>📱 Como Funciona:</h4>
+                                <p>
+                                    O usuário instala um aplicativo no celular, conecta via Bluetooth ao HC-05 
+                                    e controla o carrinho em tempo real — para frente, para trás, esquerda e direita.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Site Interativo GESSTECRO Project -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Site Interativo GESSTECRO</h3>
+                                <span class="project-type academic">ACADÊMICO</span>
+                            </div>
+                            
+                            <!-- Project Logos -->
+                            <div class="project-logos">
+                                <div class="logo-item">
+                                    <img src="assets/images/PROJETO2/IFRO.jpeg" alt="IFRO" class="project-logo">
+                                </div>
+                                <div class="logo-item">
+                                    <img src="assets/images/PROJETO2/GESSTEC.jpeg" alt="GESSTECRO" class="project-logo">
+                                </div>
+                                <div class="logo-item">
+                                    <img src="assets/images/PROJETO2/EPT.jpeg" alt="PROFEPT" class="project-logo">
+                                </div>
+                            </div>
+                            
+                            <div class="project-description">
+                                <p>
+                                    Este projeto consiste no desenvolvimento de um site interativo voltado para o PROFEPT (Programa de Pós-Graduação em Educação Profissional e Tecnológica), vinculado ao grupo de pesquisa GESSTECRO do IFRO Campus Porto Velho Calama.
+                                </p>
+                                <p>
+                                    O site está sendo construído com HTML, CSS e JavaScript, aliado à plataforma Genially para criar experiências visuais e interativas mais ricas. O objetivo é oferecer um espaço digital dinâmico e acessível para divulgar informações, pesquisas e conteúdos relacionados ao programa.
+                                </p>
+                                <p>
+                                    Atuo no projeto como desenvolvedor, em parceria com outro integrante da equipe, sendo responsável pela construção e estruturação das páginas web.
+                                </p>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Genially</span>
+                            </div>
+                            <div class="project-features">
+                                <h4>🎯 Objetivos do Projeto:</h4>
+                                <ul>
+                                    <li>Desenvolver site interativo para PROFEPT</li>
+                                    <li>Criar experiências visuais ricas com Genially</li>
+                                    <li>Divulgar pesquisas e conteúdos acadêmicos</li>
+                                    <li>Oferecer espaço digital acessível</li>
+                                </ul>
+                            </div>
+                            <div class="project-features">
+                                <h4>👥 Minha Atuação:</h4>
+                                <p>
+                                    Desenvolvedor responsável pela construção e estruturação das páginas web em parceria com outro integrante da equipe.
+                                </p>
+                            </div>
+                            <div class="project-status">
+                                <span class="status-badge in-progress">🚧 Em Desenvolvimento — 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Retro-Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallpaper Container -->
+    <div class="wallpaper-container">
+        <img src="assets/images/wallpapers/abstrato.jpg" alt="Wallpaper 1" class="wallpaper" id="wallpaper1">
+        <img src="assets/images/wallpapers/mapa.jpg" alt="Wallpaper 2" class="wallpaper" id="wallpaper2">
+        <img src="assets/images/wallpapers/ps2_bios.jpg" alt="Wallpaper 3" class="wallpaper" id="wallpaper3">
+        <div class="wallpaper-overlay"></div>
+    </div>
+
+    <!-- Desktop Container -->
+    <div class="desktop">
+        <!-- Header Widget -->
+        <div class="header-widget">
+            <div class="clock-widget">
+                <div class="time" id="clock">00:00</div>
+                <div class="date" id="date">01 jan 2000</div>
+            </div>
+            <div class="status-widget">
+                <div class="status-indicator online"></div>
+                <span>ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn active">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">INÍCIO</span>
+                </a>
+                <a href="about.html" class="nav-btn">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">SOBRE</span>
+                </a>
+                <a href="music.html" class="nav-btn">
+                    <span class="btn-icon">🎵</span>
+                    <span class="btn-text">MÚSICAS</span>
+                </a>
+                <a href="games.html" class="nav-btn">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">JOGOS</span>
+                </a>
+                <a href="animes.html" class="nav-btn">
+                    <span class="btn-icon">📺</span>
+                    <span class="btn-text">ANIMES</span>
+                </a>
+                <a href="projects.html" class="nav-btn">
+                    <span class="btn-icon">💼</span>
+                    <span class="btn-text">PROJETOS</span>
+                </a>
+                <a href="contact.html" class="nav-btn">
+                    <span class="btn-icon">📧</span>
+                    <span class="btn-text">CONTATOS</span>
+                </a>
+                            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <div class="section-container">
+                    <div class="hero-content">
+                        <div class="avatar-container">
+                            <div class="avatar-frame">
+                                <img src="assets/images/eu.jpeg" alt="Minha Foto" class="avatar">
+                            </div>
+                        </div>
+                        <div class="hero-text">
+                            <h1 class="hero-title">
+                                <span class="glow-text">Moisés Oliveira</span>
+                            </h1>
+                            <p class="hero-subtitle">18 anos, estudante tec de informática - IFRO</p>
+                            <p class="hero-description">
+                                Bem-vindo ao meu espaço site!. Aqui você encontrará 
+                                minha jornada, projetos e desenvolvimentos e tecnologia.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Development Tools Section -->
+                    <div class="development-tools">
+                        <h3 class="tools-title">FERRAMENTAS DE DESENVOLVIMENTO DESTE SITE!</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-icon">
+                                    <img src="assets/images/html.png" alt="HTML" class="tool-img">
+                                </div>
+                                <h4>HTML</h4>
+                                <p>Estrutura semântica e marcação</p>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon">
+                                    <img src="assets/images/css.webp" alt="CSS" class="tool-img">
+                                </div>
+                                <h4>CSS</h4>
+                                <p>Estilização e design responsivo</p>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon">
+                                    <img src="assets/images/js.png" alt="JavaScript" class="tool-img">
+                                </div>
+                                <h4>JavaScript</h4>
+                                <p>Interatividade e funcionalidades</p>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon">
+                                    <img src="assets/images/windsurf.png" alt="Windsurf" class="tool-img">
+                                </div>
+                                <h4>Windsurf</h4>
+                                <p>Ambiente de desenvolvimento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+            </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

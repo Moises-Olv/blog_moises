@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos - Portfolio Retro-Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallpaper Container -->
+    <div class="wallpaper-container">
+        <img src="assets/images/wallpapers/abstrato.jpg" alt="Wallpaper 1" class="wallpaper" id="wallpaper1">
+        <img src="assets/images/wallpapers/mapa.jpg" alt="Wallpaper 2" class="wallpaper" id="wallpaper2">
+        <img src="assets/images/wallpapers/ps2_bios.jpg" alt="Wallpaper 3" class="wallpaper" id="wallpaper3">
+        <div class="wallpaper-overlay"></div>
+    </div>
+
+    <!-- Desktop Container -->
+    <div class="desktop">
+        <!-- Header Widget -->
+        <div class="header-widget">
+            <div class="clock-widget">
+                <div class="time" id="clock">00:00</div>
+                <div class="date" id="date">01 jan 2000</div>
+            </div>
+            <div class="status-widget">
+                <div class="status-indicator online"></div>
+                <span>ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">INÍCIO</span>
+                </a>
+                <a href="about.html" class="nav-btn">
+                    <span class="btn-icon">👤</span>
+                    <span class="btn-text">SOBRE</span>
+                </a>
+                <a href="music.html" class="nav-btn">
+                    <span class="btn-icon">🎵</span>
+                    <span class="btn-text">MÚSICAS</span>
+                </a>
+                <a href="games.html" class="nav-btn active">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">JOGOS</span>
+                </a>
+                <a href="animes.html" class="nav-btn">
+                    <span class="btn-icon">📺</span>
+                <a href="projects.html" class="nav-btn">
+                    <span class="btn-icon">💼</span>
+                    <span class="btn-text">PROJETOS</span>
+                </a>
+                <a href="contact.html" class="nav-btn">
+                    <span class="btn-icon">�</span>
+                    <span class="btn-text">CONTATOS</span>
+                </a>
+                            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="content-section active">
+                <div class="section-container">
+                    <h2 class="section-title">JOGOS</h2>
+                    
+                    <!-- Setup Evolution Section -->
+                    <div class="setup-evolution-section" style="margin-bottom: 60px;">
+                        <h3 class="subsection-title">EVOLUÇÃO DO SETUP</h3>
+                        <div class="setup-container">
+                            <div class="setup-timeline">
+                                <div class="setup-image">
+                                    <img src="assets/images/setup1.jpeg" alt="Setup Antigo 1">
+                                    <span class="setup-label"></span>
+                                </div>
+                                <div class="setup-image">
+                                    <img src="assets/images/setup2.jpeg" alt="Setup Antigo 2">
+                                    <span class="setup-label"></span>
+                                </div>
+                                <div class="setup-image">
+                                    <img src="assets/images/setup3.jpeg" alt="Setup Antigo 3">
+                                    <span class="setup-label"></span>
+                                </div>
+                                <div class="setup-image">
+                                    <img src="assets/images/setup4 - atual.jpeg" alt="Setup Atual">
+                                    <span class="setup-label current">ATUAL</span>
+                                </div>
+                            </div>
+                            <div class="right-cards">
+                                <div class="pc-specs">
+                                    <h4 class="specs-title">DELL G3 15</h4>
+                                    <div class="specs-list">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Processador</span>
+                                            <span class="spec-value">Intel(R) Core(TM) i5-9300H</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">RAM instalada</span>
+                                            <span class="spec-value">20,0 GB</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Armazenamento</span>
+                                            <span class="spec-value">512 GB SSD NVMe</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Placa de vídeo</span>
+                                            <span class="spec-value">NVIDIA GeForce GTX 1660 Ti</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Gráficos integrados</span>
+                                            <span class="spec-value">Intel(R) UHD Graphics 630</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notebook-image">
+                                    <h4 class="notebook-title">NOTEBOOK ATUAL</h4>
+                                    <img src="assets/images/note atual.jpeg" alt="Notebook Dell G3 15">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="games-grid">
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/cs2.webp" alt="CS2 Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>CS2</h4>
+                                <p>Counter-Strike 2</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/minebedrock.webp" alt="Minecraft Bedrock Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Minecraft Bedrock</h4>
+                                <p>Sobrevivência • Construção</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/minejava.jpg" alt="Minecraft Java Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Minecraft Java</h4>
+                                <p>Sobrevivência • Construção</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/Grand_Theft_Auto_V_capa.png" alt="GTA 5 Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>GTA 5</h4>
+                                <p>Ação • Aventura</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/gta sa.jpg" alt="GTA San Andreas Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>GTA San Andreas</h4>
+                                <p>Ação • Aventura</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/codwarzone.jpg" alt="COD Warzone Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Call of Duty Warzone</h4>
+                                <p>Battle Royale • FPS</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/codmobile.jfif" alt="COD Mobile Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Call of Duty Mobile</h4>
+                                <p>Battle Royale • FPS</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/roblox.jpg" alt="Roblox Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Roblox</h4>
+                                <p>Criação • Aventura</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/arenabreackout.jfif" alt="Arena Breakout Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Arena Breakout</h4>
+                                <p>Tiro • Tático</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/pubg.jpg" alt="PUBG Mobile Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>PUBG Mobile</h4>
+                                <p>Battle Royale • FPS</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/standoof2.jpg" alt="Standoff 2 Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Standoff 2</h4>
+                                <p>Counter-Strike • FPS</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/clashofclans.jfif" alt="Clash of Clans Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Clash of Clans</h4>
+                                <p>Estratégia • Construção</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/cubeescapae.jpg" alt="Cube Escape Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Cube Escape</h4>
+                                <p>Quebra-cabeça • Mistério</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/left4dead.jpg" alt="Left 4 Dead Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Left 4 Dead</h4>
+                                <p>Zumbi • Sobrevivência • Cooperativo</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/soulkingt.jpg" alt="Soul Knight Cover">
+                                <div class="platform-badge">CELULAR</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Soul Knight</h4>
+                                <p>Ação • Roguelike • Aventura</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">📱 CELULAR</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/clonehero.jfif" alt="Clone Hero Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Clone Hero</h4>
+                                <p>Ritmo • Música • Guitarra</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="game-card">
+                            <div class="game-cover">
+                                <img src="assets/images/Guitar_Hero_3_capa.png" alt="Guitar Hero Cover">
+                                <div class="platform-badge">PC</div>
+                            </div>
+                            <div class="game-info">
+                                <h4>Guitar Hero</h4>
+                                <p>Ritmo • Música • Guitarra</p>
+                                <div class="game-meta">
+                                    <span class="platform-tag">🖥️ PC</span>
+                                    <span class="rating">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+            </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
