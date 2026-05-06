@@ -1,8 +1,8 @@
-# 📁 Assets Folder
+# Assets Folder
 
 Esta pasta contém todos os arquivos de mídia do site.
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```
 assets/
@@ -13,7 +13,7 @@ assets/
 └── README.md        # Este arquivo
 ```
 
-## 🖼️ Wallpapers (assets/images/wallpapers/)
+## Wallpapers (assets/images/wallpapers/)
 
 ### Sistema automático:
 - **Carregamento aleatório**: O site escolhe um wallpaper aleatório a cada carregamento
@@ -34,7 +34,7 @@ assets/
 - Adicione novos arquivos JPG/PNG na pasta `assets/images/wallpapers/`
 - Atualize a lista no arquivo `script.js` se necessário
 
-## �� Images (assets/images/)
+## Images (assets/images/)
 
 ### Para usar no site:
 - **Avatar pessoal**: `avatar.jpg` ou `avatar.png`
@@ -51,7 +51,7 @@ assets/
   - Capas: 300x300px (música) ou 200x280px (jogos)
   - Projetos: 800x600px
 
-## 🎵 Music (assets/music/)
+## Music (assets/music/)
 
 ### Para usar no site:
 - **Músicas favoritas**: `track-1.mp3`, `track-2.mp3`, etc.
@@ -62,7 +62,7 @@ assets/
 - **Tamanho máximo**: 5MB por arquivo
 - **Qualidade**: 128-192 kbps
 
-## 🎬 Videos (assets/videos/)
+## Videos (assets/videos/)
 
 ### Para usar no site:
 - **Demos de projetos**: `demo-1.mp4`, etc.
@@ -74,7 +74,7 @@ assets/
 - **Tamanho máximo**: 20MB por arquivo
 - **Resolução**: 1080p ou 720p
 
-## 🔄 Como atualizar o site
+## Como atualizar o site
 
 ### Para substituir placeholders:
 
@@ -98,14 +98,14 @@ assets/
    <img src="assets/images/project-1.jpg" alt="Project">
    ```
 
-## 📝 Dicas
+## Dicas
 
 - Use nomes descritivos para os arquivos
 - Mantenha os arquivos otimizados para web
 - Faça backup dos arquivos originais
 - Teste todos os links após atualizar
 
-## 🚀 Próximo passo
+## Próximo passo
 
 1. Adicione seus arquivos nas pastas correspondentes
 2. Atualize os links no HTML

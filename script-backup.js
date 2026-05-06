@@ -193,13 +193,13 @@ function initializeMusicControls() {
         playPauseBtn.addEventListener('click', () => {
             isPlaying = !isPlaying;
             if (isPlaying) {
-                playPauseBtn.textContent = '⏸';
+                playPauseBtn.textContent = '||';
                 startProgressAnimation();
-                showNotification('▶ Tocando música', 'success');
+                showNotification('> Tocando música', 'success');
             } else {
-                playPauseBtn.textContent = '▶';
+                playPauseBtn.textContent = '>';
                 stopProgressAnimation();
-                showNotification('⏸ Música pausada', 'info');
+                showNotification('|| Música pausada', 'info');
             }
         });
     }
@@ -214,7 +214,7 @@ function initializeMusicControls() {
     
     if (volumeBtn) {
         volumeBtn.addEventListener('click', () => {
-            showNotification('🔊 Controle de volume', 'info');
+            showNotification('[] Controle de volume', 'info');
         });
     }
     
@@ -241,7 +241,7 @@ function initializeMusicControls() {
         
         if (albumTitle) albumTitle.textContent = trackInfo.album;
         if (albumYear) albumYear.textContent = `Ano: ${trackInfo.year}`;
-        if (albumRating) albumRating.textContent = '⭐'.repeat(trackInfo.rating);
+        if (albumRating) albumRating.textContent = '*'.repeat(trackInfo.rating);
         if (ratingText) ratingText.textContent = `(${trackInfo.rating}.0)`;
         
         // Reset progress
@@ -322,7 +322,7 @@ function playTrack(trackId) {
     // Simulate playing a track
     console.log(`Playing track ${trackId}`);
     const trackInfo = getTrackInfo(trackId);
-    showNotification(`▶ Tocando: ${trackInfo.title}`, 'success');
+    showNotification(`> Tocando: ${trackInfo.title}`, 'success');
 }
 
 // ===== ADMIN PANEL FUNCTIONS =====
@@ -356,9 +356,9 @@ function checkAdminAccess() {
         showAdminDashboard();
         isAdminLoggedIn = true;
         addSystemLog('Login administrativo bem-sucedido');
-        showNotification('🔓 Acesso concedido ao painel administrativo', 'success');
+        showNotification('[] Acesso concedido ao painel administrativo', 'success');
     } else {
-        showNotification('🚫 Senha incorreta', 'error');
+        showNotification('[] Senha incorreta', 'error');
         addSystemLog('Tentativa de acesso falha');
     }
 }
@@ -368,7 +368,7 @@ function logoutAdmin() {
     hideAdminDashboard();
     isAdminLoggedIn = false;
     addSystemLog('Logout administrativo');
-    showNotification('🚪 Logout do painel administrativo', 'info');
+    showNotification('[] Logout do painel administrativo', 'info');
 }
 
 function showAdminDashboard() {
@@ -395,28 +395,28 @@ function toggleMusicPlayer() {
     musicPlayerEnabled = !musicPlayerEnabled;
     updateFunctionStatus('musicPlayerStatus', musicPlayerEnabled);
     addSystemLog(musicPlayerEnabled ? 'Player de música ativado' : 'Player de música desativado');
-    showNotification(musicPlayerEnabled ? '🎵 Player ativado' : '🔇 Player desativado', 'info');
+    showNotification(musicPlayerEnabled ? '[] Player ativado' : '[] Player desativado', 'info');
 }
 
 function toggleWallpaperSystem() {
     wallpaperSystemEnabled = !wallpaperSystemEnabled;
     updateFunctionStatus('wallpaperSystemStatus', wallpaperSystemEnabled);
     addSystemLog(wallpaperSystemEnabled ? 'Sistema de wallpapers ativado' : 'Sistema de wallpapers desativado');
-    showNotification(wallpaperSystemEnabled ? '🖼️ Wallpapers ativados' : '🚫 Wallpapers desativados', 'info');
+    showNotification(wallpaperSystemEnabled ? '[] Wallpapers ativados' : '[] Wallpapers desativados', 'info');
 }
 
 function toggleAnimations() {
     animationsEnabled = !animationsEnabled;
     updateFunctionStatus('animationsStatus', animationsEnabled);
     addSystemLog(animationsEnabled ? 'Animações ativadas' : 'Animações desativadas');
-    showNotification(animationsEnabled ? '✨ Animações ativadas' : '⏸ Animações desativadas', 'info');
+    showNotification(animationsEnabled ? '+ Animações ativadas' : '|| Animações desativadas', 'info');
 }
 
 function toggleNotifications() {
     notificationsEnabled = !notificationsEnabled;
     updateFunctionStatus('notificationsStatus', notificationsEnabled);
     addSystemLog(notificationsEnabled ? 'Notificações ativadas' : 'Notificações desativadas');
-    showNotification(notificationsEnabled ? '🔔 Notificações ativadas' : '🔕 Notificações desativadas', 'info');
+    showNotification(notificationsEnabled ? '[] Notificações ativadas' : '[] Notificações desativadas', 'info');
 }
 
 function updateFunctionStatus(statusId, isEnabled) {
@@ -432,7 +432,7 @@ function addNewMusic() {
     if (musicName) {
         addMusicToList(musicName);
         addSystemLog(`Música adicionada: ${musicName}`);
-        showNotification(`🎵 Música "${musicName}" adicionada`, 'success');
+        showNotification(`[] Música "${musicName}" adicionada`, 'success');
     }
 }
 
@@ -443,7 +443,7 @@ function addMusicToList(musicName) {
         musicItem.className = 'music-item-admin';
         musicItem.innerHTML = `
             <span class="music-name">${musicName}</span>
-            <button class="remove-music-btn" onclick="removeMusic('${musicName}')">🗑️</button>
+            <button class="remove-music-btn" onclick="removeMusic('${musicName}')">[]</button>
         `;
         musicList.appendChild(musicItem);
         updateMusicCount();
@@ -459,7 +459,7 @@ function removeMusic(musicName) {
                 item.remove();
                 updateMusicCount();
                 addSystemLog(`Música removida: ${musicName}`);
-                showNotification(`🗑️ Música "${musicName}" removida`, 'info');
+                showNotification(`[] Música "${musicName}" removida`, 'info');
             }
         });
     }
@@ -543,11 +543,11 @@ document.addEventListener('keydown', (e) => {
         if (isAdminLoggedIn) {
             hideAdminDashboard();
             console.log('Hiding admin dashboard');
-            showNotification('🚪 Painel oculto', 'info');
+            showNotification('[] Painel oculto', 'info');
         } else {
             showAdminDashboard();
             console.log('Showing admin dashboard');
-            showNotification('⚙️ Painel administrativo exibido', 'success');
+            showNotification('[] Painel administrativo exibido', 'success');
         }
     }
 });
@@ -561,10 +561,10 @@ document.addEventListener('keydown', (e) => {
         
         if (isAdminLoggedIn) {
             hideAdminDashboard();
-            showNotification('🚪 Painel oculto', 'info');
+            showNotification('[] Painel oculto', 'info');
         } else {
             showAdminDashboard();
-            showNotification('⚙️ Painel administrativo exibido', 'success');
+            showNotification('[] Painel administrativo exibido', 'success');
         }
     }
     
@@ -575,10 +575,10 @@ document.addEventListener('keydown', (e) => {
         
         if (isAdminLoggedIn) {
             hideAdminDashboard();
-            showNotification('🚪 Painel oculto', 'info');
+            showNotification('[] Painel oculto', 'info');
         } else {
             showAdminDashboard();
-            showNotification('⚙️ Painel administrativo exibido', 'success');
+            showNotification('[] Painel administrativo exibido', 'success');
         }
     }
 });
@@ -769,7 +769,9 @@ function showNotification(message, type = 'info') {
         padding: '15px 25px',
         borderRadius: '10px',
         fontFamily: "'Orbitron', monospace",
-        fontSize: '14px',
+        fontSize: '14px'
+    });
+    
     document.body.appendChild(notification);
     
     // Position notification
@@ -843,7 +845,7 @@ function initializeEasterEggs() {
 }
 
 function activateEasterEgg() {
-    showNotification('🎮 KONAMI CODE ACTIVATED! 🎮', 'success');
+    showNotification('[] KONAMI CODE ACTIVATED! []', 'success');
     
     // Add rainbow effect to the site
     document.body.style.animation = 'rainbow 3s ease-in-out';

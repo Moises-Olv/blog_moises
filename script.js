@@ -78,19 +78,41 @@ function initializeApp() {
     updateSystemStats();
 }
 
-// ===== CLOCK FUNCTIONALITY ===== */
+// Função para expandir imagem quando clicada
+function expandImage(imgSrc, altText) {
+    const modal = document.createElement('div');
+    modal.className = 'image-modal';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img src="${imgSrc}" alt="${altText}" class="expanded-image">
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    modal.style.display = 'flex';
+}
+
+// Função para fechar modal
+function closeModal() {
+    const modal = document.querySelector('.image-modal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// Função para inicializar o relógio
 function updateClock() {
     const now = new Date();
-    const hours = now.getHours().toString().padStart(2, '0');
-    const minutes = now.getMinutes().toString().padStart(2, '0');
-    const seconds = now.getSeconds().toString().padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
     
-    const day = now.getDate().toString().padStart(2, '0');
-    const month = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][now.getMonth()];
-    const year = now.getFullYear();
+    document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
     
-    if (clockElement) clockElement.textContent = `${hours}:${minutes}`;
-    if (dateElement) dateElement.textContent = `${day} ${month} ${year}`;
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateStr = now.toLocaleDateString('pt-BR', options);
+    document.getElementById('date').textContent = dateStr;
 }
 
 // ===== NAVIGATION SYSTEM ===== */
@@ -158,13 +180,13 @@ function initializeMusicControls() {
         playPauseBtn.addEventListener('click', () => {
             isPlaying = !isPlaying;
             if (isPlaying) {
-                playPauseBtn.textContent = '⏸';
+                playPauseBtn.textContent = '||';
                 startProgressAnimation();
-                showNotification('▶ Tocando música', 'success');
+                showNotification('> Tocando música', 'success');
             } else {
-                playPauseBtn.textContent = '▶';
+                playPauseBtn.textContent = '>';
                 stopProgressAnimation();
-                showNotification('⏸ Música pausada', 'info');
+                showNotification('|| Música pausada', 'info');
             }
         });
     }
@@ -179,7 +201,7 @@ function initializeMusicControls() {
     
     if (volumeBtn) {
         volumeBtn.addEventListener('click', () => {
-            showNotification('🔊 Controle de volume', 'info');
+            showNotification('[] Controle de volume', 'info');
         });
     }
     
@@ -206,7 +228,7 @@ function initializeMusicControls() {
         
         if (albumTitle) albumTitle.textContent = trackInfo.album;
         if (albumYear) albumYear.textContent = `Ano: ${trackInfo.year}`;
-        if (albumRating) albumRating.textContent = '⭐'.repeat(trackInfo.rating);
+        if (albumRating) albumRating.textContent = '*'.repeat(trackInfo.rating);
         if (ratingText) ratingText.textContent = `(${trackInfo.rating}.0)`;
         
         // Reset progress
@@ -287,7 +309,7 @@ function playTrack(trackId) {
     // Simulate playing a track
     console.log(`Playing track ${trackId}`);
     const trackInfo = getTrackInfo(trackId);
-    showNotification(`▶ Tocando: ${trackInfo.title}`, 'success');
+    showNotification(`> Tocando: ${trackInfo.title}`, 'success');
 }
 
 // Admin functions removed
@@ -296,28 +318,28 @@ function toggleMusicPlayer() {
     musicPlayerEnabled = !musicPlayerEnabled;
     updateFunctionStatus('musicPlayerStatus', musicPlayerEnabled);
     addSystemLog(musicPlayerEnabled ? 'Player de música ativado' : 'Player de música desativado');
-    showNotification(musicPlayerEnabled ? '🎵 Player ativado' : '🔇 Player desativado', 'info');
+    showNotification(musicPlayerEnabled ? '[] Player ativado' : '[] Player desativado', 'info');
 }
 
 function toggleWallpaperSystem() {
     wallpaperSystemEnabled = !wallpaperSystemEnabled;
     updateFunctionStatus('wallpaperSystemStatus', wallpaperSystemEnabled);
     addSystemLog(wallpaperSystemEnabled ? 'Sistema de wallpapers ativado' : 'Sistema de wallpapers desativado');
-    showNotification(wallpaperSystemEnabled ? '🖼️ Wallpapers ativados' : '🚫 Wallpapers desativados', 'info');
+    showNotification(wallpaperSystemEnabled ? '[] Wallpapers ativados' : '[] Wallpapers desativados', 'info');
 }
 
 function toggleAnimations() {
     animationsEnabled = !animationsEnabled;
     updateFunctionStatus('animationsStatus', animationsEnabled);
     addSystemLog(animationsEnabled ? 'Animações ativadas' : 'Animações desativadas');
-    showNotification(animationsEnabled ? '✨ Animações ativadas' : '⏸ Animações desativadas', 'info');
+    showNotification(animationsEnabled ? '+ Animações ativadas' : '|| Animações desativadas', 'info');
 }
 
 function toggleNotifications() {
     notificationsEnabled = !notificationsEnabled;
     updateFunctionStatus('notificationsStatus', notificationsEnabled);
     addSystemLog(notificationsEnabled ? 'Notificações ativadas' : 'Notificações desativadas');
-    showNotification(notificationsEnabled ? '🔔 Notificações ativadas' : '🔕 Notificações desativadas', 'info');
+    showNotification(notificationsEnabled ? '[] Notificações ativadas' : '[] Notificações desativadas', 'info');
 }
 
 function updateFunctionStatus(statusId, isEnabled) {
@@ -333,7 +355,7 @@ function addNewMusic() {
     if (musicName) {
         addMusicToList(musicName);
         addSystemLog(`Música adicionada: ${musicName}`);
-        showNotification(`🎵 Música "${musicName}" adicionada`, 'success');
+        showNotification(`[] Música "${musicName}" adicionada`, 'success');
     }
 }
 
@@ -437,6 +459,36 @@ function addSystemLog(action) {
                 allLogs[i].remove();
             }
         }
+    }
+}
+
+// ===== WALLPAPER SYSTEM ===== */
+function initializeWallpaper() {
+    // Set first wallpaper as active
+    const wallpapers = document.querySelectorAll('.wallpaper');
+    if (wallpapers.length > 0) {
+        wallpapers[0].classList.add('active');
+    }
+    
+    // Auto-rotate wallpapers every 10 seconds
+    setInterval(() => {
+        rotateWallpaper();
+    }, 10000);
+}
+
+function rotateWallpaper() {
+    const wallpapers = document.querySelectorAll('.wallpaper');
+    const activeWallpaper = document.querySelector('.wallpaper.active');
+    
+    if (wallpapers.length > 1) {
+        const currentIndex = Array.from(wallpapers).indexOf(activeWallpaper);
+        const nextIndex = (currentIndex + 1) % wallpapers.length;
+        
+        // Remove active class from current
+        activeWallpaper.classList.remove('active');
+        
+        // Add active class to next
+        wallpapers[nextIndex].classList.add('active');
     }
 }
 
@@ -547,7 +599,7 @@ function handleMusicUpload(input) {
     const file = input.files[0];
     if (file) {
         console.log('Music file selected:', file.name);
-        showNotification(`🎵 Música "${file.name}" selecionada`, 'info');
+        showNotification(`[] Música "${file.name}" selecionada`, 'info');
     }
 }
 
@@ -646,7 +698,7 @@ function uploadMusicFile(file, musicName, callback) {
         
         // In a real server environment, you would send this file to the server
         // For now, we'll just log it and simulate the save
-        showNotification(`🎵 Música salva: ${safeFileName}`, 'success');
+        showNotification(`[] Música salva: ${safeFileName}`, 'success');
         
         callback();
     };
@@ -686,7 +738,7 @@ function saveMusicData(name, genre, album, rating, filename, coverPath) {
     hideMusicUpload();
     
     // Show success notification
-    showNotification(`🎵 Música "${name}" adicionada com sucesso!`, 'success');
+    showNotification(`[] Música "${name}" adicionada com sucesso!`, 'success');
     addSystemLog(`Música adicionada: ${name} (${genre})`);
     updateMusicCount();
     
@@ -754,7 +806,7 @@ function addMusicToListWithDetails(musicData) {
         const musicItem = document.createElement('div');
         musicItem.className = 'music-item-admin';
         
-        const stars = '⭐'.repeat(parseInt(musicData.rating));
+        const stars = '*'.repeat(parseInt(musicData.rating));
         const genreIcon = getGenreIcon(musicData.genre);
         
         musicItem.innerHTML = `
@@ -767,11 +819,11 @@ function addMusicToListWithDetails(musicData) {
                     </div>
                 </div>
                 <div class="music-secondary-info">
-                    <span class="music-album">💿 ${musicData.album}</span>
-                    <span class="music-file">📁 ${musicData.filename}</span>
+                    <span class="music-album">[] ${musicData.album}</span>
+                    <span class="music-file">[] ${musicData.filename}</span>
                 </div>
             </div>
-            <button class="remove-music-btn" onclick="removeMusic('${musicData.name}')">🗑️</button>
+            <button class="remove-music-btn" onclick="removeMusic('${musicData.name}')">[]</button>
         `;
         musicList.appendChild(musicItem);
     }
@@ -779,17 +831,17 @@ function addMusicToListWithDetails(musicData) {
 
 function getGenreIcon(genre) {
     const icons = {
-        rock: '🎸',
-        pop: '🎤',
-        electronic: '🎧',
-        classical: '🎼',
-        jazz: '🎷',
-        hiphop: '🎹',
-        reggae: '🎺',
-        metal: '🤘',
-        indie: '🎵'
+        rock: '[]',
+        pop: '[]',
+        electronic: '[]',
+        classical: '[]',
+        jazz: '[]',
+        hiphop: '[]',
+        reggae: '[]',
+        metal: '[]',
+        indie: '[]'
     };
-    return icons[genre] || '🎵';
+    return icons[genre] || '[]';
 }
 
 function refreshMusicList() {
@@ -875,13 +927,13 @@ function addPlaylistToList(playlist) {
                 <div class="playlist-name">${playlist.name}</div>
                 <div class="playlist-description">${playlist.description || 'Sem descrição'}</div>
                 <div class="playlist-meta">
-                    <span>📅 ${playlist.createdAt}</span>
-                    <span>🎵 ${playlist.musicIds.length} músicas</span>
+                    <span>[] ${playlist.createdAt}</span>
+                    <span>[] ${playlist.musicIds.length} músicas</span>
                 </div>
             </div>
             <div class="playlist-actions">
-                <button class="edit-playlist-btn" onclick="editPlaylist('${playlist.id}')">✏️</button>
-                <button class="remove-playlist-btn" onclick="removePlaylist('${playlist.id}')">🗑️</button>
+                <button class="edit-playlist-btn" onclick="editPlaylist('${playlist.id}')">[]</button>
+                <button class="remove-playlist-btn" onclick="removePlaylist('${playlist.id}')">[]</button>
             </div>
         `;
         playlistList.appendChild(playlistItem);
@@ -1105,7 +1157,7 @@ function loadMusicToPage() {
         const musicList = JSON.parse(localStorage.getItem('musicList') || '[]');
         
         if (musicList.length === 0) {
-            musicGrid.innerHTML = '<div class="empty-state">🎵 Nenhuma música adicionada ainda.</div>';
+            musicGrid.innerHTML = '<div class="empty-state">[] Nenhuma música adicionada ainda.</div>';
             return;
         }
         
@@ -1130,7 +1182,7 @@ function createMusicCard(music) {
         <div class="music-cover">
             <img src="${coverImage}" alt="${music.name}" onerror="this.src='assets/images/default-album.jpg'">
             <div class="music-overlay">
-                <button class="play-btn" onclick="playMusic('${music.id}')">▶️</button>
+                <button class="play-btn" onclick="playMusic('${music.id}')">></button>
             </div>
         </div>
         <div class="music-info">
@@ -1138,9 +1190,9 @@ function createMusicCard(music) {
             <p class="music-artist">Artista desconhecido</p>
             <div class="music-meta">
                 <span class="music-genre">${music.genre}</span>
-                <span class="music-rating">${'⭐'.repeat(music.rating || 5)}</span>
+                <span class="music-rating">${'*'.repeat(music.rating || 5)}</span>
             </div>
-            ${music.album ? `<p class="music-album">📀 ${music.album}</p>` : ''}
+            ${music.album ? `<p class="music-album">[] ${music.album}</p>` : ''}
         </div>
     `;
     return card;
@@ -1151,7 +1203,7 @@ function playMusic(musicId) {
     const music = musicList.find(m => m.id === musicId);
     
     if (music) {
-        showNotification(`🎵 Tocando: ${music.name}`, 'info');
+        showNotification(`[] Tocando: ${music.name}`, 'info');
         addSystemLog(`Música tocando: ${music.name}`);
         // Here you would implement actual audio playback using music.filePath
         console.log(`Would play: ${music.filePath}`);
@@ -1253,7 +1305,7 @@ function initializeDefaultMenus() {
     const defaultMenus = [
         {
             id: 'menu_1',
-            icon: '🎮',
+            icon: '[]',
             name: 'JOGOS',
             file: 'games.html',
             description: 'Gerenciar jogos favoritos',
@@ -1262,7 +1314,7 @@ function initializeDefaultMenus() {
         },
         {
             id: 'menu_2',
-            icon: '📺',
+            icon: '[]',
             name: 'ANIMES',
             file: 'animes.html',
             description: 'Gerenciar animes favoritos',
@@ -1271,7 +1323,7 @@ function initializeDefaultMenus() {
         },
         {
             id: 'menu_3',
-            icon: '💼',
+            icon: '[]',
             name: 'PROJETOS',
             file: 'projects.html',
             description: 'Gerenciar projetos e experiências',
